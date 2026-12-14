@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="85796049-8379-4734-8216-053fa4f3b5fc" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="parallelFlow" doc:id="2e623053-4379-4266-87e8-099c90706901" >
+		<http:listener doc:name="Listener" doc:id="d3741dd8-73cf-4022-bdc3-03338ff55d39" config-ref="HTTP_Listener_config" path="/par"/>
+		<logger level="INFO" doc:name="Logger" doc:id="62b58584-cb81-4131-a67a-33b8b574ae60" />
+		<foreach doc:name="For Each" doc:id="449bf684-324c-4d8d-8403-92b49a120bd7" >
+			<choice doc:name="Choice" doc:id="84f40375-15f8-40fc-93a1-a4cecdbc6e32">
+				<when expression="#[payload.id == 1]">
+					<ee:transform doc:name="Transform Message" doc:id="7b457891-ac66-4326-9692-c29c7450107c">
+				<ee:message>
+					<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"full_name": payload.first_name ++ payload.last_name
+}]]></ee:set-payload>
+				</ee:message>
+			</ee:transform>
+					<set-variable value="#[payload]" doc:name="Set Variable" doc:id="d8955224-2854-41f8-8309-e2763f8769ea" variableName="a"/>
+				</when>
+				<when expression='payload.department =="IT"'>
+					<ee:transform doc:name="Transform Message" doc:id="bfa5cef3-895d-45de-8a91-ef49db63e64a">
+						<ee:message>
+							<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"department":payload.department ++ "-"++"Information Technology"
+}]]></ee:set-payload>
+						</ee:message>
+					</ee:transform>
+					<set-variable value="#[payload]" doc:name="Set Variable" doc:id="c1df20b8-5943-46c2-9bab-d7b4a1e921e6" variableName="b"/>
+				</when>
+				<otherwise>
+					<ee:transform doc:name="Transform Message" doc:id="870f03ba-acdb-433f-b6be-207e80330b9e">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"msg":"failed the condition"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+				</otherwise>
+			</choice>
+		</foreach>
+		<ee:transform doc:name="Transform Message" doc:id="fa5b2a0f-beb1-43d0-80df-e268dd31e9d1" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	a:vars.a,
+	b:vars.b
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="eaae477f-c732-4ea8-86bf-f7c5297a9779" message="#[payload]"/>
+	</flow>
+</mule>
