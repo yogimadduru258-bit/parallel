@@ -36,7 +36,8 @@ jobs:
           EOF
 
       - name: Build and Deploy to CloudHub 2.0
-        run: mvn clean deploy
+        run: mvn clean package deploy -DmuleDeploy
         env:
           ANYPOINT_CLIENT_ID: ${{ secrets.ANYPOINT_CLIENT_ID }}
           ANYPOINT_CLIENT_SECRET: ${{ secrets.ANYPOINT_CLIENT_SECRET }}
+
