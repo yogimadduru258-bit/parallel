@@ -7,7 +7,7 @@ on:
       - main
 
 jobs:
-  build:
+  build-deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -20,5 +20,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Build MuleSoft Application
-        run: mvn clean package
+      - name: Build and Deploy to CloudHub 2.0
+        run: mvn clean deploy
+        env:
+          ANYPOINT_CLIENT_ID: ${{ secrets.ANYPOINT_CLIENT_ID }}
+          ANYPOINT_CLIENT_SECRET: ${{ secrets.ANYPOINT_CLIENT_SECRET }}
