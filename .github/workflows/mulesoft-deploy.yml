@@ -35,9 +35,17 @@ jobs:
           </settings>
           EOF
 
-      - name: Build and Deploy to CloudHub 2.0
-        run: mvn clean package deploy -DmuleDeploy
+      - name: Build Mule Application
+        run: mvn clean package
+
+      - name: Publish to Anypoint Exchange
+        run: mvn deploy -DskipMunitTests
         env:
           ANYPOINT_CLIENT_ID: ${{ secrets.ANYPOINT_CLIENT_ID }}
           ANYPOINT_CLIENT_SECRET: ${{ secrets.ANYPOINT_CLIENT_SECRET }}
 
+      - name: Deploy to CloudHub 2.0
+        run: mvn deploy -DmuleDeploy -DskipMunitTests
+        env:
+          ANYPOINT_CLIENT_ID: ${{ secrets.ANYPOINT_CLIENT_ID }}
+          ANYPOINT_CLIENT_SECRET: ${{ secrets.ANYPOINT_CLIENT_SECRET }}
