@@ -15,11 +15,10 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-        <!-- Keep this equal to the runtime selected in Studio (4.12.2) -->
-        <app.runtime>4.12.2</app.runtime>
-        <mule.maven.plugin.version>4.10.4</mule.maven.plugin.version>
+        <app.runtime>4.13.2</app.runtime>
+        <mule.maven.plugin.version>4.10.1</mule.maven.plugin.version>
 
-        <!-- CloudHub 2.0 deployment values: update with your own -->
+        <!-- CloudHub deployment values: update with your own -->
         <environment>Sandbox</environment>
         <targetName>Cloudhub-US-East-2</targetName>
         <app.name>parallel</app.name>
@@ -27,38 +26,36 @@
 
     <build>
         <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-clean-plugin</artifactId>
-                <version>3.2.0</version>
-            </plugin>
 
-            <plugin>
-                <groupId>org.mule.tools.maven</groupId>
-                <artifactId>mule-maven-plugin</artifactId>
-                <version>${mule.maven.plugin.version}</version>
-                <extensions>true</extensions>
-                <configuration>
-                    <cloudhub2Deployment>
-                        <uri>https://anypoint.mulesoft.com</uri>
-                        <provider>MC</provider>
-                        <environment>${environment}</environment>
-                        <businessGroupId>ed18ba63-f16b-4a9a-8298-7524c35e8763</businessGroupId>
-                        <target>${targetName}</target>
-                        <muleVersion>${app.runtime}</muleVersion>
-                        <applicationName>${app.name}</applicationName>
-                        <replicas>1</replicas>
-                        <vCores>0.1</vCores>
-                        <connectedAppClientId>${env.ANYPOINT_CLIENT_ID}</connectedAppClientId>
-                        <connectedAppClientSecret>${env.ANYPOINT_CLIENT_SECRET}</connectedAppClientSecret>
-                        <connectedAppGrantType>client_credentials</connectedAppGrantType>
-                    </cloudhub2Deployment>
-                </configuration>
-            </plugin>
+       <plugin>
+				<groupId>org.mule.tools.maven</groupId>
+				<artifactId>mule-maven-plugin</artifactId>
+				<version>${mule.maven.plugin.version}</version>
+				<extensions>true</extensions>
+				<configuration>
+			        <cloudhub2Deployment>
+			            <uri>https://anypoint.mulesoft.com</uri>
+			            <provider>MC</provider>
+			            <environment>Sandbox</environment>
+			            <businessGroupId>ed18ba63-f16b-4a9a-8298-7524c35e8763</businessGroupId>
+			            
+			            <target>${targetName}</target>
+			            <muleVersion>${app.runtime}</muleVersion>
+			            <applicationName>parallel</applicationName>
+			            <replicas>1</replicas>
+			            <vCores>0.1</vCores>
+
+			           <server>anypoint-exchange-v3</server>
+			        </cloudhub2Deployment>
+    </configuration>
+				
+			</plugin>
+
         </plugins>
     </build>
 
     <dependencies>
+
         <dependency>
             <groupId>org.mule.connectors</groupId>
             <artifactId>mule-http-connector</artifactId>
@@ -72,12 +69,14 @@
             <version>1.2.9</version>
             <classifier>mule-plugin</classifier>
         </dependency>
+
     </dependencies>
 
     <repositories>
+
         <repository>
             <id>anypoint-exchange-v3</id>
-            <name>Anypoint-Exchange</name>
+            <name>Anypoint Exchange</name>
             <url>https://maven.anypoint.mulesoft.com/api/v3/maven</url>
             <layout>default</layout>
         </repository>
@@ -88,9 +87,11 @@
             <url>https://repository.mulesoft.org/nexus/repository/releases/</url>
             <layout>default</layout>
         </repository>
+
     </repositories>
 
     <pluginRepositories>
+
         <pluginRepository>
             <id>mulesoft-releases</id>
             <name>MuleSoft Releases Repository</name>
@@ -100,15 +101,20 @@
                 <enabled>false</enabled>
             </snapshots>
         </pluginRepository>
+
     </pluginRepositories>
 
+
+
     <distributionManagement>
-        <repository>
-            <id>anypoint-exchange-v3</id>
-            <name>Anypoint-Exchange</name>
-            <url>https://maven.anypoint.mulesoft.com/api/v3/organizations/ed18ba63-f16b-4a9a-8298-7524c35e8763/maven</url>
-            <layout>default</layout>
-        </repository>
-    </distributionManagement>
+    <repository>
+        <id>anypoint-exchange-v3</id>
+        <name>Anypoint Exchange</name>
+        <url>https://maven.anypoint.mulesoft.com/api/v3/organizations/ed18ba63-f16b-4a9a-8298-7524c35e8763/maven</url>
+        <layout>default</layout>
+    </repository>
+</distributionManagement>
 
 </project>
+
+
